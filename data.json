@@ -2,8 +2,8 @@
   "_meta": {
     "schema_version": "1.0",
     "description": "暗号通貨トレジャリー企業 mNAV 算出結果。バッチが毎朝(JST 7時30分着地)生成。",
-    "generated_at": "2026-12-28T07:30:41+09:00",
-    "reference_time_jst": "2026-12-28T07:30:00+09:00",
+    "generated_at": "2026-12-29T07:30:36+09:00",
+    "reference_time_jst": "2026-12-29T07:30:00+09:00",
     "reference_time_note": "毎朝JST7時30分着地。BTC価格・為替・MSTR株価は当日の米国市場終値ベース、メタプラ株価は前日の東京終値ベース（時点ズレを明示）。",
     "overall_status": "complete",
     "_status_vocabulary": {
@@ -31,30 +31,30 @@
   "market_data": {
     "_comment": "レイヤー1。バッチがAPI取得した実値。",
     "btc_price_usd": {
-      "value": 49538.80078125,
-      "as_of": "2026-12-27T09:00:00+09:00",
-      "change_pct": 0.4892,
+      "value": 48517.8984375,
+      "as_of": "2026-12-28T09:00:00+09:00",
+      "change_pct": -1.4605,
       "status": "ok",
       "source": "yfinance:BTC-USD",
       "_failure_policy": "リトライ全滅時は前回値代用なし。status=failed、両社calc=null、overall_status=failed。"
     },
     "usdjpy": {
-      "value": 161.843994140625,
-      "as_of": "2026-12-27T09:00:00+09:00",
-      "change_pct": 0.0216,
+      "value": 162.64100646972656,
+      "as_of": "2026-12-28T09:00:00+09:00",
+      "change_pct": 0.5142,
       "status": "ok",
       "source": "yfinance:USDJPY=X"
     },
     "btc_price_jpy": {
-      "value": 8017557.0,
-      "as_of": "2026-12-27T09:00:00+09:00",
+      "value": 7891000.0,
+      "as_of": "2026-12-28T09:00:00+09:00",
       "status": "ok",
       "note": "btc_price_usd × usdjpy で算出（派生値）。"
     },
     "mstr_price_usd": {
-      "value": 65.9000015258789,
-      "as_of": "2026-12-24T14:00:00+09:00",
-      "change_pct": 7.3115,
+      "value": 63.599998474121094,
+      "as_of": "2026-12-28T14:00:00+09:00",
+      "change_pct": -3.4901,
       "status": "ok",
       "market": "US",
       "price_basis": "当日米国終値",
@@ -62,8 +62,8 @@
     },
     "metaplanet_price_jpy": {
       "value": 155.0,
-      "as_of": "2026-12-25T00:00:00+09:00",
-      "change_pct": 0.6494,
+      "as_of": "2026-12-28T00:00:00+09:00",
+      "change_pct": 0.0,
       "status": "ok",
       "market": "JP",
       "price_basis": "前日東京終値",
@@ -115,19 +115,19 @@
           "layer": 3
         },
         "btc_price_usd": {
-          "value": 49538.80078125,
-          "as_of": "2026-12-27T09:00:00+09:00",
+          "value": 48517.8984375,
+          "as_of": "2026-12-28T09:00:00+09:00",
           "layer": 1
         },
         "mstr_price_usd": {
-          "value": 65.9000015258789,
-          "as_of": "2026-12-24T14:00:00+09:00",
+          "value": 63.599998474121094,
+          "as_of": "2026-12-28T14:00:00+09:00",
           "layer": 1
         }
       },
       "calc": {
         "btc_value": {
-          "value": 42074641051.14,
+          "value": 41207561126.23,
           "currency": "USD",
           "formula": "btc_holdings × btc_price_usd"
         },
@@ -144,39 +144,39 @@
           "note": "シニア・クレーム合計（負債＋優先株）。"
         },
         "nav_total": {
-          "value": 27107222051.14,
+          "value": 26240142126.23,
           "currency": "USD",
           "formula": "btc_value + cash - debt - preferred_equity"
         },
         "nav_per_share": {
-          "value": 64.181192,
+          "value": 62.128225,
           "currency": "USD",
           "formula": "nav_total / shares_outstanding"
         },
         "market_cap": {
-          "value": 27833169245.76,
+          "value": 26861752360.74,
           "currency": "USD",
           "formula": "mstr_price_usd × shares_outstanding"
         },
         "mnav_premium": {
-          "value": 1.026781,
+          "value": 1.023689,
           "unit": "x",
           "formula": "market_cap / nav_total",
           "note": "1超=プレミアム、1未満=ディスカウント。"
         },
         "premium_pct": {
-          "value": 2.6781,
+          "value": 2.3689,
           "unit": "%",
           "formula": "(mnav_premium - 1) × 100"
         }
       },
       "display_secondary_currency": {
         "nav_total_jpy": {
-          "value": 4387141086813.0,
+          "value": 4267723125319.0,
           "formula": "nav_total × usdjpy"
         },
         "market_cap_jpy": {
-          "value": 4504631280326.0,
+          "value": 4368822439491.0,
           "formula": "market_cap × usdjpy"
         }
       },
@@ -231,19 +231,19 @@
           "layer": 3
         },
         "btc_price_jpy": {
-          "value": 8017557.0,
-          "as_of": "2026-12-27T09:00:00+09:00",
+          "value": 7891000.0,
+          "as_of": "2026-12-28T09:00:00+09:00",
           "layer": 1
         },
         "metaplanet_price_jpy": {
           "value": 155.0,
-          "as_of": "2026-12-25T00:00:00+09:00",
+          "as_of": "2026-12-28T00:00:00+09:00",
           "layer": 1
         }
       },
       "calc": {
         "btc_value": {
-          "value": 352772508000.0,
+          "value": 347204000000.0,
           "currency": "JPY",
           "formula": "btc_holdings × btc_price_jpy"
         },
@@ -260,12 +260,12 @@
           "note": "シニア・クレーム合計（負債＋優先株）。"
         },
         "nav_total": {
-          "value": 212262508000.0,
+          "value": 206694000000.0,
           "currency": "JPY",
           "formula": "btc_value + cash - debt - preferred_equity"
         },
         "nav_per_share": {
-          "value": 167.42478,
+          "value": 163.032547,
           "currency": "JPY",
           "formula": "nav_total / shares_outstanding"
         },
@@ -275,24 +275,24 @@
           "formula": "metaplanet_price_jpy × shares_outstanding"
         },
         "mnav_premium": {
-          "value": 0.925789,
+          "value": 0.95073,
           "unit": "x",
           "formula": "market_cap / nav_total",
           "note": "1超=プレミアム、1未満=ディスカウント。"
         },
         "premium_pct": {
-          "value": -7.4211,
+          "value": -4.927,
           "unit": "%",
           "formula": "(mnav_premium - 1) × 100"
         }
       },
       "display_secondary_currency": {
         "nav_total_usd": {
-          "value": 1311525392.88,
+          "value": 1270860310.61,
           "formula": "nav_total / usdjpy"
         },
         "market_cap_usd": {
-          "value": 1214195630.67,
+          "value": 1208245539.06,
           "formula": "market_cap / usdjpy"
         }
       },
@@ -306,10 +306,10 @@
   ],
   "comparison": {
     "_comment": "mnav_premium は無次元(倍率)なので日米直接比較可能。",
-    "mnav_premium_mstr": 1.026781,
-    "mnav_premium_metaplanet": 0.925789,
+    "mnav_premium_mstr": 1.023689,
+    "mnav_premium_metaplanet": 0.95073,
     "spread": {
-      "value": 0.101,
+      "value": 0.073,
       "unit": "pt",
       "formula": "mstr - metaplanet",
       "note": "mNAV倍率のポイント差(倍率同士の引き算)であって%ではない。例:MSTR 1.50x・メタプラ 1.20x なら 0.30pt。"
@@ -2977,6 +2977,20 @@
         "mnav_premium": 0.925789,
         "premium_pct": -7.4211,
         "nav_total": 212262508000.0
+      },
+      "status": "complete"
+    },
+    {
+      "date": "2026-12-29",
+      "mstr": {
+        "mnav_premium": 1.023689,
+        "premium_pct": 2.3689,
+        "nav_total": 26240142126.23
+      },
+      "metaplanet": {
+        "mnav_premium": 0.95073,
+        "premium_pct": -4.927,
+        "nav_total": 206694000000.0
       },
       "status": "complete"
     }
